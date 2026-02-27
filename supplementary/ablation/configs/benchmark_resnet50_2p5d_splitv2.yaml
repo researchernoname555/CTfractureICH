@@ -1,0 +1,59 @@
+run_name: benchmark_resnet50_2p5d_splitv2
+seed: 42
+data:
+  root: ..
+  dataset_dir: dataset_windowing_img_overall
+  train_csv: train_split_rows_v2.csv
+  test_csv: test_split_rows_v2.csv
+  label_col: Fracture_Yes_No
+  group_col: PatientNumber
+  val_ratio: 0.2
+  filter_missing: true
+  two_point_five_d: true
+  crop_head: true
+  crop_margin: 12
+  background_threshold: 0.05
+model:
+  arch: resnet50
+  in_channels: 3
+  pretrained: true
+train:
+  epochs: 50
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 0.01
+  num_workers: 4
+  amp: true
+  sampler: weighted
+  scheduler:
+    type: cosine
+    t_max: 50
+  early_stopping_patience: 8
+loss:
+  type: focal
+  gamma: 2.0
+  alpha: 0.75
+transforms:
+  img_size: 224
+  normalize: true
+  mean: 0.485
+  std: 0.229
+  rotation_deg: 8
+  translate: 0.02
+  brightness: 0.05
+  contrast: 0.05
+  horizontal_flip: false
+metrics:
+  threshold_min: 0.05
+  threshold_max: 0.95
+  threshold_step: 0.01
+  patient_agg:
+  - max
+  - mean
+gradcam:
+  target_layer: layer4
+  colormap: inferno
+  alpha: 0.35
+output:
+  dir: outputs
+  save_best_only: true

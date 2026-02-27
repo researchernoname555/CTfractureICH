@@ -1,0 +1,18 @@
+{
+  "run_tag": "smoke20260219",
+  "seeds": "13 42 123 202 999",
+  "top_k": 3,
+  "outputs": {
+    "output_1d": "outputs_legacy/outputs_newdataset_table1_1d_rgbfix_20260217_021240",
+    "output_2p5d": "outputs_legacy/outputs_newdataset_table_2p5d_rgbfix_20260217_011605",
+    "quickwins_out": "outputs_newdataset_ms2p5d_tta_smoke20260219",
+    "medium_out": "outputs_newdataset_ms2p5d_arch5_tta_smoke20260219",
+    "hard_out": "outputs_newdataset_ms2p5d_hard_tta_smoke20260219",
+    "hard_hnm_out": "outputs_newdataset_ms2p5d_hard_hnm_tta_smoke20260219"
+  },
+  "selection_json": "paper_tables/newdataset_ms2p5d_candidate_compare_smoke20260219_prehard.json",
+  "best_2p5d_table": "outputs_legacy/outputs_newdataset_table_2p5d_rgbfix_20260217_011605/newdataset_table.csv",
+  "baseline_miccai_prefix": "paper_tables/table1_subject_independent_rgbfix_miccai_ms_baseline_smoke20260219",
+  "tuned_miccai_prefix": "paper_tables/table1_subject_independent_rgbfix_miccai_ms_tuned_smoke20260219",
+  "validation_json": "paper_tables/newdataset_ms_validation_smoke20260219.json"
+}

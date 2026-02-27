@@ -1,0 +1,45 @@
+{
+  "seeds": [
+    13,
+    42,
+    123,
+    202,
+    999
+  ],
+  "summary_1d": {
+    "output_dir": "outputs_legacy/outputs_newdataset_table1_1d_rgbfix_20260217_021240",
+    "expected_total": 45,
+    "ok_total": 0,
+    "pass": false
+  },
+  "summary_2p5d": {
+    "output_dir": "outputs_legacy/outputs_newdataset_table_2p5d_rgbfix_20260217_011605",
+    "expected_total": 45,
+    "ok_total": 0,
+    "pass": false
+  },
+  "table_checks": {
+    "table_1d": {
+      "path": "outputs_legacy/outputs_newdataset_table1_1d_rgbfix_20260217_021240/table1_screenshot_format_1d.csv",
+      "exists": true,
+      "rows": 9,
+      "expected_rows": 9,
+      "pass": true
+    },
+    "table_2p5d": {
+      "path": "outputs_legacy/outputs_newdataset_table_2p5d_rgbfix_20260217_011605/newdataset_table.csv",
+      "exists": true,
+      "rows": 9,
+      "expected_rows": 9,
+      "pass": true
+    },
+    "table_miccai": {
+      "path": "paper_tables/table1_subject_independent_rgbfix_miccai_ms_tuned_smoke20260219.csv",
+      "exists": true,
+      "rows": 12,
+      "expected_rows": 12,
+      "pass": true
+    }
+  },
+  "overall_pass": false
+}

@@ -1,0 +1,63 @@
+data:
+  background_threshold: 0.05
+  crop_head: true
+  crop_margin: 12
+  dataset_dir: dataset/dataset_windowing_img_overall
+  filter_missing: true
+  group_col: PatientNumber
+  label_col: Fracture_Yes_No
+  root: .
+  test_csv: test_split_rows.csv
+  train_csv: train_split_rows.csv
+  two_point_five_d: true
+  val_max_tries: 200
+  val_min_neg: 2
+  val_min_pos: 2
+  val_ratio: 0.2
+  val_split_stratified: true
+gradcam:
+  alpha: 0.35
+  colormap: inferno
+  target_layer: features
+loss:
+  alpha: 0.75
+  gamma: 2.0
+  type: focal
+metrics:
+  patient_agg:
+  - max
+  - mean
+  threshold_max: 0.95
+  threshold_min: 0.05
+  threshold_step: 0.01
+model:
+  arch: vgg16
+  in_channels: 3
+  pretrained: true
+output:
+  dir: outputs
+  save_best_only: true
+run_name: benchmark_vgg16_2p5d_overall_newds
+seed: 42
+train:
+  amp: true
+  batch_size: 8
+  early_stopping_patience: 8
+  epochs: 50
+  lr: 0.0001
+  num_workers: 4
+  sampler: weighted
+  scheduler:
+    t_max: 50
+    type: cosine
+  weight_decay: 0.01
+transforms:
+  brightness: 0.05
+  contrast: 0.05
+  horizontal_flip: false
+  img_size: 224
+  mean: 0.485
+  normalize: true
+  rotation_deg: 8
+  std: 0.229
+  translate: 0.02

@@ -1,0 +1,85 @@
+run_name: two_stream_convnext_ppc
+seed: 42
+
+data:
+  root: ..
+  ct_dataset_dir: dataset_windowing_img_overall
+  ppc_dataset_dir: dataset_img_ppc_seg
+  train_csv: train_split_rows.csv
+  test_csv: test_split_rows.csv
+  label_col: Fracture_Yes_No
+  group_col: PatientNumber
+  val_ratio: 0.2
+  filter_missing: true
+  ct_two_point_five_d: true
+  crop_head: true
+  crop_margin: 12
+  background_threshold: 0.05
+
+model:
+  ct_arch: convnext_tiny
+  ppc_arch: resnet50
+  ct_in_channels: 3
+  ppc_in_channels: 1
+  pretrained: true
+  dropout: 0.3
+
+train:
+  epochs: 50
+  batch_size: 8
+  lr: 1.0e-4
+  freeze_epochs: 3
+  freeze_lr: 3.0e-4
+  finetune_lr: 1.0e-4
+  weight_decay: 0.01
+  num_workers: 4
+  amp: true
+  sampler: weighted
+  scheduler:
+    type: cosine
+    t_max: 50
+  early_stopping_patience: 8
+
+loss:
+  type: bce
+  gamma: 2.0
+  alpha: null
+
+transforms:
+  ct_img_size: 224
+  ppc_img_size: 224
+  ct_normalize: true
+  ct_mean: 0.485
+  ct_std: 0.229
+  ppc_normalize: false
+  ppc_mean: 0.5
+  ppc_std: 0.25
+  rotation_deg: 8
+  translate: 0.02
+  brightness: 0.05
+  contrast: 0.05
+  horizontal_flip: false
+
+metrics:
+  threshold_min: 0.05
+  threshold_max: 0.95
+  threshold_step: 0.01
+  patient_agg:
+  - max
+  - mean
+  optimize_patient: true
+  patient_agg_for_threshold: max
+
+gradcam:
+  target_layer: features
+  colormap: inferno
+  alpha: 0.7
+  p_low: 5.0
+  p_high: 95.0
+  gamma: 0.7
+  min_value: 0.2
+  blur: 1.5
+
+output:
+  dir: outputs
+  save_best_only: true

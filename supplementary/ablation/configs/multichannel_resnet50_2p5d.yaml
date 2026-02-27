@@ -1,0 +1,74 @@
+# Multi-channel ResNet50 with 2.5D input
+# 4 channels: [CT_prev, CT_center, CT_next, Bleeding_mask]
+#
+# ResNet50 is a robust architecture with proven performance for medical imaging
+
+run_name: multichannel_resnet50_2p5d
+seed: 42
+
+data:
+  root: ..
+  use_multichannel: true                        # Enable multi-channel mode
+  ct_dataset_dir: dataset_windowing_img_overall  # Original CT images for rich features
+  bleeding_dataset_dir: dataset_img_ich_pcc      # Bleeding masks extracted from ich_pcc
+  train_csv: train_split_rows.csv
+  test_csv: test_split_rows.csv
+  label_col: Fracture_Yes_No
+  group_col: PatientNumber
+  val_ratio: 0.2
+  filter_missing: true
+  two_point_five_d: true                        # Stack 3 CT slices as RGB
+  crop_head: false
+  crop_margin: 10
+  background_threshold: 0.05
+
+model:
+  arch: resnet50
+  in_channels: 4                                # 3 CT slices + 1 bleeding mask
+  pretrained: true                              # Transfer learning from ImageNet
+
+train:
+  epochs: 30
+  batch_size: 8                                 # ResNet50 can handle larger batches
+  lr: 0.0001                                    # Slightly higher LR for ResNet
+  weight_decay: 0.01
+  num_workers: 4
+  amp: false                                    # Mixed precision training
+  sampler: none
+  scheduler:
+    type: cosine                                # Cosine annealing scheduler
+    t_max: 30
+  early_stopping_patience: 5
+
+loss:
+  type: bce                                     # Binary cross-entropy
+  gamma: 2.0
+  alpha: null
+
+transforms:
+  img_size: 224                                 # Input image size
+  normalize: true
+  mean: 0.485                                   # ImageNet normalization
+  std: 0.229
+  rotation_deg: 10                              # Data augmentation
+  translate: 0.02
+  brightness: 0.05
+  contrast: 0.05
+  horizontal_flip: false                        # No horizontal flip for medical images
+
+metrics:
+  threshold_min: 0.05
+  threshold_max: 0.95
+  threshold_step: 0.01
+  patient_agg:
+  - max
+  - mean
+
+gradcam:
+  target_layer: layer4                          # Last residual block for ResNet50
+  colormap: jet
+  alpha: 0.35
+
+output:
+  dir: outputs
+  save_best_only: true

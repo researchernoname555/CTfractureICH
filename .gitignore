@@ -1,0 +1,67 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Build / cache
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data and heavy artifacts (kept local, excluded from submission)
+dataset/
+output/
+outputs/
+outputs*/
+logs/
+supplementary/legacy/outputs_legacy/
+supplementary/legacy/artifacts/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npy
+*.npz
+
+# Media and generated assets
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+*.gif
+*.mp4
+*.avi
+*.mov
+
+# Generated docs/tables
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.pdf
+*.PDF
+
+# Job logs
+slurm-*.out
+*.log
+
+# Local sync/state
+.last_cluster_sync

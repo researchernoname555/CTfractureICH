@@ -1,0 +1,6 @@
+label,path,exists,valid,reason,row_count,dataset_count,mean_f2,mean_pr_auc,score,score_gain,min_delta_f2,max_delta_f2,passes_gain,passes_f2_guard,passes_all,miccai_compatible,selected_any,selected_miccai
+baseline,outputs_newdataset_ms2p5d_20260220_111532/newdataset_table.csv,True,True,ok,9,3,0.395661,0.501398,0.448530,0.000000,0.000000,0.000000,False,True,False,True,False,False
+quickwins,outputs_newdataset_ms2p5d_tta_20260220_111532/newdataset_tta_table.csv,True,True,ok,9,3,0.512304,0.663661,0.587982,0.139452,-0.016229,0.259854,True,True,True,True,True,True
+medium,outputs_newdataset_ms2p5d_arch5_tta_20260220_111532/newdataset_arch_upgrade_table.csv,False,False,missing_file:outputs_newdataset_ms2p5d_arch5_tta_20260220_111532/newdataset_arch_upgrade_table.csv,0,0,,,,,,,False,False,False,False,False,False
+hard,outputs_newdataset_ms2p5d_hard_tta_20260220_111532/newdataset_hard_effort_table.csv,False,False,missing_file:outputs_newdataset_ms2p5d_hard_tta_20260220_111532/newdataset_hard_effort_table.csv,0,0,,,,,,,False,False,False,False,False,False
+hard_hnm,outputs_newdataset_ms2p5d_hard_hnm_tta_20260220_111532/newdataset_hard_effort_table.csv,False,False,missing_file:outputs_newdataset_ms2p5d_hard_hnm_tta_20260220_111532/newdataset_hard_effort_table.csv,0,0,,,,,,,False,False,False,False,False,False

@@ -1,0 +1,4 @@
+Dataset,Model,Accuracy,Precision,Recall,Specificity,F2,PR-AUC,ROC-AUC
+Windowing-Overall,Swin-T,0.6749,0.3838,0.8837,0.6188,0.7011,0.5012,0.8305
+Windowing-Skull,ConvNeXt-Tiny,0.8177,0.8000,0.1860,0.9875,0.2198,0.5629,0.8339
+Brain-Bone-ICH,ConvNeXt-Tiny,0.7635,0.4286,0.3488,0.8750,0.3623,0.5639,0.8182

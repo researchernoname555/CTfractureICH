@@ -1,0 +1,23 @@
+{
+  "rule": {
+    "score": "0.5*mean(F2)+0.5*mean(PR-AUC)",
+    "min_score_gain": 0.01,
+    "max_f2_drop": 0.03
+  },
+  "baseline": {
+    "path": "outputs_newdataset_ms2p5d_20260220_111532/newdataset_table.csv",
+    "mean_f2": 0.39566113267726716,
+    "mean_pr_auc": 0.5013981978680216,
+    "score": 0.4485296652726444
+  },
+  "selected_any": {
+    "label": "quickwins",
+    "path": "outputs_newdataset_ms2p5d_tta_20260220_111532/newdataset_tta_table.csv",
+    "score": 0.5879821291640084
+  },
+  "selected_miccai": {
+    "label": "quickwins",
+    "path": "outputs_newdataset_ms2p5d_tta_20260220_111532/newdataset_tta_table.csv",
+    "score": 0.5879821291640084
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "rule": {
+    "score": "0.5*mean(F2)+0.5*mean(PR-AUC)",
+    "min_score_gain": 0.01,
+    "max_f2_drop": 0.03
+  },
+  "baseline": {
+    "path": "outputs_legacy/outputs_newdataset_table_2p5d_rgbfix_20260217_011605/newdataset_table.csv",
+    "mean_f2": 0.6071422773782912,
+    "mean_pr_auc": 0.4967688876990546,
+    "score": 0.5519555825386728
+  },
+  "selected_any": {
+    "label": "baseline",
+    "path": "outputs_legacy/outputs_newdataset_table_2p5d_rgbfix_20260217_011605/newdataset_table.csv",
+    "score": 0.5519555825386728
+  },
+  "selected_miccai": {
+    "label": "baseline",
+    "path": "outputs_legacy/outputs_newdataset_table_2p5d_rgbfix_20260217_011605/newdataset_table.csv",
+    "score": 0.5519555825386728
+  }
+}

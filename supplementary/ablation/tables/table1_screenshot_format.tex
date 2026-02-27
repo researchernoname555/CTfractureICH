@@ -1,0 +1,22 @@
+% Requires: \\usepackage{booktabs} and \\usepackage{multirow}
+\\begin{table}[t]
+\\centering
+\\caption{Slice-level classification performance across windowing variants (screenshot-style layout).}
+\\begin{tabular}{llccccc}
+\\toprule
+Dataset & Model & Accuracy & Precision & Recall & Specificity & F2 \\\\
+\\midrule
+\\multirow{3}{*}{Windowing-Overall} & ResNet-50 & 0.6700 & 0.3537 & 0.6744 & 0.6688 & 0.5709 \\\\
+ & VGG-16 & 0.8424 & 0.6486 & 0.5581 & 0.9188 & 0.5742 \\\\
+ & ConvNeXt-Tiny & 0.7094 & 0.4024 & 0.7674 & 0.6938 & 0.6496 \\\\
+\\midrule
+\\multirow{3}{*}{Windowing-Skull} & ResNet-50 & 0.7291 & 0.2692 & 0.1628 & 0.8813 & 0.1768 \\\\
+ & VGG-16 & 0.7833 & 0.0000 & 0.0000 & 0.9938 & 0.0000 \\\\
+ & ConvNeXt-Tiny & 0.8227 & 0.6667 & 0.3256 & 0.9563 & 0.3627 \\\\
+\\midrule
+\\multirow{3}{*}{Brain-Bone-ICH} & ResNet-50 & 0.8227 & 0.6400 & 0.3721 & 0.9438 & 0.4061 \\\\
+ & VGG-16 & 0.7340 & 0.4127 & 0.6047 & 0.7688 & 0.5532 \\\\
+ & ConvNeXt-Tiny & 0.7291 & 0.4362 & 0.9535 & 0.6688 & 0.7707 \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}

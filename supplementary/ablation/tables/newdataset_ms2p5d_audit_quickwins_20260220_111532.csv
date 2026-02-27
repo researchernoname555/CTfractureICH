@@ -1,0 +1,10 @@
+Dataset,Model,source_label
+Windowing-Overall,ResNet-50,quickwins
+Windowing-Overall,VGG-16,quickwins
+Windowing-Overall,ConvNeXt-Tiny,quickwins
+Windowing-Skull,ResNet-50,quickwins
+Windowing-Skull,VGG-16,quickwins
+Windowing-Skull,ConvNeXt-Tiny,quickwins
+Brain-Bone-ICH,ResNet-50,quickwins
+Brain-Bone-ICH,VGG-16,quickwins
+Brain-Bone-ICH,ConvNeXt-Tiny,quickwins

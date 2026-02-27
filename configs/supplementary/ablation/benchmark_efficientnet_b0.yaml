@@ -1,0 +1,58 @@
+run_name: benchmark_efficientnet_b0
+seed: 42
+data:
+  root: ..
+  dataset_dir: dataset_windowing_img_overall
+  train_csv: train_split_rows.csv
+  test_csv: test_split_rows.csv
+  label_col: Fracture_Yes_No
+  group_col: PatientNumber
+  val_ratio: 0.2
+  filter_missing: true
+  two_point_five_d: false
+  crop_head: false
+  crop_margin: 10
+  background_threshold: 0.05
+model:
+  arch: efficientnet_b0
+  in_channels: 1
+  pretrained: false
+train:
+  epochs: 10
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.0001
+  num_workers: 4
+  amp: false
+  sampler: none
+  scheduler:
+    type: none
+  early_stopping_patience: 0
+loss:
+  type: bce
+  gamma: 2.0
+  alpha: null
+transforms:
+  img_size: 512
+  normalize: false
+  mean: 0.5
+  std: 0.25
+  rotation_deg: 10
+  translate: 0.02
+  brightness: 0.05
+  contrast: 0.05
+  horizontal_flip: false
+metrics:
+  threshold_min: 0.05
+  threshold_max: 0.95
+  threshold_step: 0.01
+  patient_agg:
+  - max
+  - mean
+gradcam:
+  target_layer: layer4
+  colormap: jet
+  alpha: 0.35
+output:
+  dir: outputs
+  save_best_only: true
