@@ -6,14 +6,13 @@ from pathlib import Path
 import sys
 from typing import List, Tuple
 
-import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.utils.metrics import aggregate_by_patient, compute_auc, compute_brier, compute_metrics, sweep_thresholds
+from src.utils.metrics import compute_auc, compute_brier, compute_metrics
 
 
 def parse_args() -> argparse.Namespace:
@@ -24,9 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--patient_col", type=str, default="patient")
     parser.add_argument("--slice_col", type=str, default="slice")
     parser.add_argument("--label_col", type=str, default="label")
-    parser.add_argument("--threshold_min", type=float, default=0.05)
-    parser.add_argument("--threshold_max", type=float, default=0.95)
-    parser.add_argument("--threshold_step", type=float, default=0.01)
+    parser.add_argument("--threshold", type=float, default=0.5)
     parser.add_argument("--out_dir", type=str, default=None)
     return parser.parse_args()
 
@@ -91,14 +88,11 @@ def main() -> None:
     ens_val = _merge(runs, "val", args)
     ens_test = _merge(runs, "test", args)
 
-    thresholds = np.arange(args.threshold_min, args.threshold_max + 1e-9, args.threshold_step)
-    y_val = ens_val[args.label_col].values.astype(np.float32)
-    p_val = ens_val["prob"].values.astype(np.float32)
-    best = sweep_thresholds(y_val, p_val, thresholds)
-
-    thr = float(best["threshold"])
-    y_test = ens_test[args.label_col].values.astype(np.float32)
-    p_test = ens_test["prob"].values.astype(np.float32)
+    thr = float(args.threshold)
+    y_val = ens_val[args.label_col].values.astype("float32")
+    p_val = ens_val["prob"].values.astype("float32")
+    y_test = ens_test[args.label_col].values.astype("float32")
+    p_test = ens_test["prob"].values.astype("float32")
 
     val_metrics = compute_metrics(y_val, p_val, thr)
     val_metrics.update(compute_auc(y_val, p_val))

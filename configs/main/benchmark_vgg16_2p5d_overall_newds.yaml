@@ -27,9 +27,7 @@ metrics:
   patient_agg:
   - max
   - mean
-  threshold_max: 0.95
-  threshold_min: 0.05
-  threshold_step: 0.01
+  threshold: 0.50
 model:
   arch: vgg16
   in_channels: 3

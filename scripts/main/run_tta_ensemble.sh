@@ -23,6 +23,12 @@ cfg = yaml.safe_load(open("$cfg"))
 print(cfg.get("run_name", "run"))
 PY
 )"
+  threshold="$(python3 - <<PY
+import yaml
+cfg = yaml.safe_load(open("$cfg"))
+print(cfg.get("metrics", {}).get("threshold", 0.5))
+PY
+)"
 
   shopt -s nullglob
   runs=( "$OUTPUT_DIR/${prefix}"_* )
@@ -62,6 +68,7 @@ PY
     --outputs "$TTA_OUT" \
     --prefix "$prefix" \
     --top_k "$TOP_K" \
+    --threshold "$threshold" \
     --out_dir "$TTA_OUT/ensemble_${prefix}_tta"
 done
 

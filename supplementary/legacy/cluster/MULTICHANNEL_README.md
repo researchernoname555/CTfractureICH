@@ -29,17 +29,17 @@ GradCAM: Generated from rich multi-channel features
 ### Files Created/Modified
 
 #### New Files:
-- [`src/data/multichannel_dataset.py`](src/data/multichannel_dataset.py) - MultiChannelCTDataset class
-- [`configs/multichannel_swin_t_2p5d.yaml`](configs/multichannel_swin_t_2p5d.yaml) - Swin Transformer config
-- [`configs/multichannel_resnet50_2p5d.yaml`](configs/multichannel_resnet50_2p5d.yaml) - ResNet50 config
-- [`configs/multichannel_efficientnet_b0_2p5d.yaml`](configs/multichannel_efficientnet_b0_2p5d.yaml) - EfficientNet config
-- [`configs/multichannel_resnet50_simple.yaml`](configs/multichannel_resnet50_simple.yaml) - Simple 2-channel config
+- [`src/data/multichannel_dataset.py`](../../../src/data/multichannel_dataset.py) - MultiChannelCTDataset class
+- [`configs/supplementary/ablation/multichannel_swin_t_2p5d.yaml`](../../../configs/supplementary/ablation/multichannel_swin_t_2p5d.yaml) - Swin Transformer config
+- [`configs/supplementary/ablation/multichannel_resnet50_2p5d.yaml`](../../../configs/supplementary/ablation/multichannel_resnet50_2p5d.yaml) - ResNet50 config
+- [`configs/supplementary/ablation/multichannel_efficientnet_b0_2p5d.yaml`](../../../configs/supplementary/ablation/multichannel_efficientnet_b0_2p5d.yaml) - EfficientNet config
+- [`configs/supplementary/ablation/multichannel_resnet50_simple.yaml`](../../../configs/supplementary/ablation/multichannel_resnet50_simple.yaml) - Simple 2-channel config
 - [`test_multichannel.sh`](test_multichannel.sh) - Testing script
 
 #### Modified Files:
-- [`src/train.py`](src/train.py) - Added multi-channel dataset support
-- [`src/infer.py`](src/infer.py) - Added multi-channel inference and GradCAM
-- [`src/models/torchvision_models.py`](src/models/torchvision_models.py) - Enhanced weight initialization
+- [`src/train.py`](../../../src/train.py) - Added multi-channel dataset support
+- [`src/infer.py`](../../../src/infer.py) - Added multi-channel inference and GradCAM
+- [`src/models/torchvision_models.py`](../../../src/models/torchvision_models.py) - Enhanced weight initialization
 
 ### Architecture Details
 
@@ -215,8 +215,8 @@ new_conv.weight[:, 3:4, :, :] = bleeding_init
 ### Related Files
 - Original implementation plan: `~/.claude/plans/prancy-dreaming-octopus.md`
 - Quick fix test script: [`test_gradcam_fix.sh`](test_gradcam_fix.sh)
-- Standard dataset: [`src/data/dataset.py`](src/data/dataset.py)
-- Multi-task dataset: [`src/data/multitask_dataset.py`](src/data/multitask_dataset.py)
+- Standard dataset: [`src/data/dataset.py`](../../../src/data/dataset.py)
+- Multi-task dataset: [`src/data/multitask_dataset.py`](../../../src/data/multitask_dataset.py)
 
 ### Datasets
 - `dataset_windowing_img_overall`: Original CT images with optimal windowing

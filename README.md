@@ -1,6 +1,6 @@
 # Anonymous MICCAI Submission Repository: 2.5D Head CT Fracture Classification
 
-This repository contains the anonymized, submission-ready codebase for slice-level skull fracture classification on head CT with 2.5D context, threshold selection by validation F2, test-time augmentation (TTA), and Grad-CAM visualization.
+This repository contains the anonymized, submission-ready codebase for slice-level skull fracture classification on head CT with 2.5D context, fixed decision thresholding, test-time augmentation (TTA), and Grad-CAM visualization.
 
 ## Environment
 
@@ -49,7 +49,7 @@ bash scripts/main/run_tta_ensemble.sh
 ### 4) Build main results table
 
 ```bash
-python3 scripts/main/generate_table_main.py --outputs outputs --out_csv outputs/table_main.csv
+python3 scripts/main/generate_table_main.py --outputs outputs_tta --out_csv outputs_tta/table_main.csv --out_md outputs_tta/table_main.md
 ```
 
 ## Data Contract

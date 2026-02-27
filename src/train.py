@@ -39,7 +39,6 @@ from src.utils.metrics import (
     compute_brier,
     compute_metrics,
     sigmoid,
-    sweep_thresholds,
 )
 from src.utils.seed import set_seed
 
@@ -541,17 +540,13 @@ def main() -> None:
     amp_device = "cuda" if device.type == "cuda" else "cpu"
     scaler = torch.amp.GradScaler(amp_device, enabled=use_amp)
 
-    threshold_cfg = config["metrics"]
-    thresholds = np.arange(
-        float(threshold_cfg["threshold_min"]),
-        float(threshold_cfg["threshold_max"]) + 1e-9,
-        float(threshold_cfg["threshold_step"]),
-    )
+    threshold_cfg = config.get("metrics", {})
+    fixed_threshold = float(threshold_cfg.get("threshold", 0.5))
     threshold_patient = bool(threshold_cfg.get("threshold_patient", False))
     threshold_patient_agg = str(threshold_cfg.get("threshold_patient_agg", "max"))
 
     best_f2 = -1.0
-    best_threshold = 0.5
+    best_threshold = fixed_threshold
     best_epoch = -1
     best_state_dict_cpu: dict[str, torch.Tensor] | None = None
     patience = int(config.get("train", {}).get("early_stopping_patience", 0))
@@ -613,12 +608,10 @@ def main() -> None:
             pt_true, pt_prob, _ = aggregate_by_patient(
                 val_labels, val_probs, val_patient_ids, agg=threshold_patient_agg
             )
-            best = sweep_thresholds(pt_true, pt_prob, thresholds)
-            metrics_at_best = compute_metrics(pt_true, pt_prob, best["threshold"])
+            metrics_at_best = compute_metrics(pt_true, pt_prob, fixed_threshold)
             aucs = compute_auc(pt_true, pt_prob)
         else:
-            best = sweep_thresholds(val_labels, val_probs, thresholds)
-            metrics_at_best = compute_metrics(val_labels, val_probs, best["threshold"])
+            metrics_at_best = compute_metrics(val_labels, val_probs, fixed_threshold)
             aucs = compute_auc(val_labels, val_probs)
         metrics_at_best["brier"] = compute_brier(val_labels, val_probs)
         metrics_at_best.update(aucs)
@@ -626,7 +619,7 @@ def main() -> None:
         print(
             f"Epoch {epoch+1} | loss={epoch_loss:.4f} | "
             f"val_f2={metrics_at_best['f2']:.4f} | "
-            f"thr={best['threshold']:.2f}"
+            f"thr={fixed_threshold:.2f}"
         )
 
         history.append(
@@ -636,13 +629,13 @@ def main() -> None:
                 "val_f2": metrics_at_best["f2"],
                 "val_f1": metrics_at_best["f1"],
                 "val_accuracy": metrics_at_best["accuracy"],
-                "threshold": best["threshold"],
+                "threshold": fixed_threshold,
             }
         )
 
         if metrics_at_best["f2"] > best_f2:
             best_f2 = metrics_at_best["f2"]
-            best_threshold = best["threshold"]
+            best_threshold = fixed_threshold
             best_epoch = epoch + 1
             best_state_dict_cpu = _snapshot_state_dict_cpu(model)
             try:

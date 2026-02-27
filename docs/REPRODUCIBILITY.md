@@ -32,6 +32,7 @@ This performs:
 - inference with `--tta` (original + horizontal flip)
 - `predictions_val.csv` / `predictions_test.csv` export
 - top-k probability averaging ensemble per model-dataset setting
+- fixed threshold from each config (`metrics.threshold`, default `0.50`)
 
 ## 4) Generate summary table
 
